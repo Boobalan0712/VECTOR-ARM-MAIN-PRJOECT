@@ -1,0 +1,74 @@
+/*p1.ini*/
+
+DEFINE BUTTON "SW1","sendmsg(1)"
+
+DEFINE BUTTON "SW2","sendmsg(2)"
+
+DEFINE BUTTON "SW3","sendmsg(3)"
+
+DEFINE BUTTON "SW4","sendmsg(4)"
+
+
+
+func void sendmsg(unsigned char arg){
+
+	switch(arg){
+
+	case 1: /*send data-frame*/
+
+		CAN1ID=0x100;//id
+
+		CAN1L=8;//dlc		
+
+		CAN1B4=1;//data	 //HL test
+
+		CAN1IN=1;//send std data-frame
+
+		break;
+
+
+	case 2: /*send data-frame*/
+
+		CAN1ID=0x101;//id
+
+		CAN1L=8;//dlc		
+
+		CAN1B0=0x12;//data    //fuel data
+		CAN1B4=50;  //temp
+	//	CAN1B5=0x2;//data    //temp data
+
+		CAN1IN=1;//send std data-frame
+
+		break;
+
+
+			
+	  case 3: /*send data-frame*/
+
+		CAN1ID=0x100;//id
+
+		CAN1L=8;//dlc		
+
+		CAN1B4=2;//data		  //IND test
+
+		CAN1IN=1;//send std data-frame
+
+		break;
+
+	case 4: /*send data-frame*/
+
+		CAN1ID=0x100;//id
+
+		CAN1L=8;//dlc		
+
+		CAN1B4=4;//data	     //CEN LOCK test
+
+		CAN1IN=1;//send std data-frame
+
+		break;
+
+	
+
+	}
+
+}
